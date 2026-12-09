@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Animals San Vicente, tienda de mascotas</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.72}
+ul{list-style:none;margin:0;padding:0}
+.hdr{position:relative;z-index:30}
+.backdrop{position:fixed;inset:0;z-index:20;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:default}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:15px;font-weight:500}
+.nav-item{position:relative}
+.nav-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.nav-link:hover{opacity:1;background:rgba(21,35,30,.07)}
+.chev{transition:transform .15s}
+.nav-item.open .chev{transform:rotate(180deg)}
+.sub{display:none;position:absolute;top:100%;left:0;min-width:250px;padding:8px;border:1px solid rgba(21,35,30,.18);border-radius:20px;background:#F5F4EF;z-index:40}
+.nav-item.open > .sub{display:block}
+.sub-link{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500}
+.sub-link:hover{opacity:1;background:rgba(21,35,30,.07)}
+.cta-top{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:#15231E;color:#F5F4EF;font-size:15px;font-weight:600}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #15231E;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer}
+.nav-cta{display:none}
+@media (hover:hover) and (min-width:981px){.nav-item:hover > .sub{display:block}}
+@media (max-width:980px){
+.cta-top{display:none}
+.menu-btn{display:inline-flex}
+.nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin-top:4px}
+.nav.open{display:flex}
+.nav-link{width:100%;justify-content:space-between;min-height:48px;padding:0 4px;border-top:1px solid rgba(21,35,30,.14);border-radius:0;font-size:17px}
+.sub{position:static;min-width:0;padding:0 0 8px 12px;border:0;border-radius:0;background:none}
+.sub-link{padding:0 8px}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border-radius:999px;background:#15231E;color:#F5F4EF;font-size:16px;font-weight:600}
+}
+</style>
+</helmet>
+
+<div id="inicio" style="background: #F5F4EF; color: #15231E; font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.5; min-height: 800px">
+
+  <sc-if value="{{anyOpen}}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="backdrop" tabindex="-1" aria-label="Cerrar menú" onClick="{{closeAll}}"></button>
+  </sc-if>
+
+  <!-- ENCABEZADO -->
+  <header class="hdr" style="padding: 20px 0">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+      <a href="#inicio" style="display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; line-height: 1">
+        <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.03em">
+          <span>animals</span>
+          <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: {{accent}}; border: 1.5px solid #15231E; margin-top: 8px"></span>
+        </span>
+        <span style="margin-top: 3px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #55625C">San Vicente</span>
+      </a>
+      <nav id="menu-principal" class="nav {{navCls}}" aria-label="Principal">
+        <div class="nav-item {{perrosCls}}">
+          <button type="button" class="nav-link" aria-haspopup="true" aria-expanded="{{perrosExp}}" onClick="{{togglePerros}}">
+            <span>Perros</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"></path></svg>
+          </button>
+          <div class="sub">
+            <a class="sub-link" href="#perros" onClick="{{closeAll}}">Alimento seco</a>
+            <a class="sub-link" href="#perros" onClick="{{closeAll}}">Alimento húmedo</a>
+            <a class="sub-link" href="#perros" onClick="{{closeAll}}">Juguetes</a>
+            <a class="sub-link" href="#perros" onClick="{{closeAll}}">Camas y almohadas</a>
+            <a class="sub-link" href="#perros" onClick="{{closeAll}}">Collares y correas</a>
+          </div>
+        </div>
+        <div class="nav-item {{gatosCls}}">
+          <button type="button" class="nav-link" aria-haspopup="true" aria-expanded="{{gatosExp}}" onClick="{{toggleGatos}}">
+            <span>Gatos</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"></path></svg>
+          </button>
+          <div class="sub">
+            <a class="sub-link" href="#gatos" onClick="{{closeAll}}">Alimento seco</a>
+            <a class="sub-link" href="#gatos" onClick="{{closeAll}}">Alimento húmedo</a>
+            <a class="sub-link" href="#gatos" onClick="{{closeAll}}">Arena y areneros</a>
+            <a class="sub-link" href="#gatos" onClick="{{closeAll}}">Juguetes y rascadores</a>
+            <a class="sub-link" href="#gatos" onClick="{{closeAll}}">Camas y almohadas</a>
+          </div>
+        </div>
+        <div class="nav-item {{otrosCls}}">
+          <button type="button" class="nav-link" aria-haspopup="true" aria-expanded="{{otrosExp}}" onClick="{{toggleOtros}}">
+            <span>Otros</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"></path></svg>
+          </button>
+          <div class="sub">
+            <a class="sub-link" href="#otros" onClick="{{closeAll}}">Peces y acuarios</a>
+            <a class="sub-link" href="#otros" onClick="{{closeAll}}">Aves</a>
+            <a class="sub-link" href="#otros" onClick="{{closeAll}}">Hámsters y roedores</a>
+            <a class="sub-link" href="#otros" onClick="{{closeAll}}">Alimento</a>
+            <a class="sub-link" href="#otros" onClick="{{closeAll}}">Accesorios</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#banos" onClick="{{closeAll}}">Baños</a>
+        <a class="nav-link" href="#contacto" onClick="{{closeAll}}">Contacto</a>
+      <a class="nav-cta" href="#contacto" onClick="{{closeAll}}">Escríbenos por WhatsApp</a>
+      </nav>
+      <a class="cta-top" href="#contacto">Escríbenos por WhatsApp</a>
+      <button type="button" class="menu-btn" aria-controls="menu-principal" aria-expanded="{{menuExp}}" onClick="{{toggleMenu}}">
+        <span>{{menuLabel}}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- PORTADA -->
+  <section style="padding: 24px 0 clamp(56px, 8vw, 88px)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+        <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #55625C">Tienda de mascotas · [Colonia, Ciudad]</p>
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: clamp(42px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.035em">Todo para que tu mascota esté feliz.</h1>
+        <p style="margin: 0; max-width: 460px; font-size: 18px; color: #55625C">Alimento, accesorios y baño para perros en un solo lugar, con atención de verdad y sin vueltas.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="#catalogo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15231E; color: #F5F4EF; font-size: 16px; font-weight: 600">Ver productos</a>
+          <a href="#banos" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #15231E; font-size: 16px; font-weight: 600">Agendar un baño</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; min-height: 380px; position: relative; border-radius: 32px; background: #D5E0CF; overflow: hidden">
+        <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <circle cx="300" cy="330" r="230" fill="#C3D3BC"></circle>
+          <ellipse cx="205" cy="275" rx="36" ry="74" transform="rotate(14 205 275)" fill="#9A6E45"></ellipse>
+          <ellipse cx="395" cy="275" rx="36" ry="74" transform="rotate(-14 395 275)" fill="#9A6E45"></ellipse>
+          <ellipse cx="300" cy="290" rx="98" ry="92" fill="#E8C9A0"></ellipse>
+          <ellipse cx="300" cy="332" rx="52" ry="40" fill="#F7E7CB"></ellipse>
+          <ellipse cx="300" cy="312" rx="19" ry="13" fill="#15231E"></ellipse>
+          <circle cx="262" cy="272" r="10" fill="#15231E"></circle>
+          <circle cx="338" cy="272" r="10" fill="#15231E"></circle>
+          <circle cx="265" cy="269" r="3" fill="#F5F4EF"></circle>
+          <circle cx="341" cy="269" r="3" fill="#F5F4EF"></circle>
+          <path d="M292 349 Q300 374 308 349Z" fill="#E88A8A"></path>
+          <path d="M282 340 Q300 358 318 340" fill="none" stroke="#15231E" stroke-width="5" stroke-linecap="round"></path>
+          <circle cx="300" cy="206" r="26" fill="#FFFFFF"></circle>
+          <circle cx="268" cy="216" r="20" fill="#FFFFFF"></circle>
+          <circle cx="334" cy="214" r="22" fill="#FFFFFF"></circle>
+          <rect x="128" y="378" width="344" height="150" rx="44" fill="#17382E"></rect>
+          <rect x="128" y="432" width="344" height="16" fill="{{accent}}"></rect>
+          <rect x="112" y="360" width="376" height="36" rx="18" fill="#F5F4EF"></rect>
+          <rect x="168" y="520" width="30" height="24" rx="8" fill="#17382E"></rect>
+          <rect x="402" y="520" width="30" height="24" rx="8" fill="#17382E"></rect>
+          <circle cx="150" cy="358" r="24" fill="#FFFFFF"></circle>
+          <circle cx="198" cy="350" r="19" fill="#FFFFFF"></circle>
+          <circle cx="418" cy="352" r="25" fill="#FFFFFF"></circle>
+          <circle cx="466" cy="362" r="18" fill="#FFFFFF"></circle>
+          <circle cx="150" cy="200" r="18" fill="none" stroke="#F5F4EF" stroke-width="3"></circle>
+          <circle cx="462" cy="168" r="26" fill="none" stroke="#F5F4EF" stroke-width="3"></circle>
+          <circle cx="505" cy="300" r="13" fill="none" stroke="#F5F4EF" stroke-width="3"></circle>
+          <circle cx="112" cy="300" r="12" fill="none" stroke="#F5F4EF" stroke-width="3"></circle>
+          <circle cx="436" cy="246" r="9" fill="none" stroke="#F5F4EF" stroke-width="3"></circle>
+        </svg>
+        <span style="position: absolute; top: 20px; left: 20px; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; background: {{accent}}; color: #15231E; font-size: 14px; font-weight: 600">Baño y estética canina</span>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section id="catalogo" style="padding: 0 0 clamp(56px, 8vw, 96px)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.025em">Compra por mascota</h2>
+        <p style="margin: 0; max-width: 340px; font-size: 16px; color: #55625C">Elige a quién consientes y luego lo que necesita.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
+
+        <div id="perros" style="display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 28px; border-radius: 28px; background: #D5E0CF; box-sizing: border-box">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.03em">Perros</h3>
+            <span style="font-size: 14px; font-weight: 600; color: #3D4A44">01</span>
+          </div>
+          <ul>
+            <li><a href="#perros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Alimento seco</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#perros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Alimento húmedo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#perros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Juguetes</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#perros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Camas y almohadas</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#perros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Collares y correas</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+          </ul>
+        </div>
+
+        <div id="gatos" style="display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 28px; border-radius: 28px; background: #D6E3EA; box-sizing: border-box">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.03em">Gatos</h3>
+            <span style="font-size: 14px; font-weight: 600; color: #3D4A44">02</span>
+          </div>
+          <ul>
+            <li><a href="#gatos" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Alimento seco</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#gatos" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Alimento húmedo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#gatos" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Arena y areneros</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#gatos" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Juguetes y rascadores</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#gatos" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Camas y almohadas</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+          </ul>
+        </div>
+
+        <div id="otros" style="display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 28px; border-radius: 28px; background: #EEE8C8; box-sizing: border-box">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.03em">Otros</h3>
+            <span style="font-size: 14px; font-weight: 600; color: #3D4A44">03</span>
+          </div>
+          <ul>
+            <li><a href="#otros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Peces y acuarios</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#otros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Aves</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#otros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Hámsters y roedores</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#otros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Alimento</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+            <li><a href="#otros" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid rgba(21, 35, 30, 0.2); font-size: 16px; font-weight: 500"><span>Accesorios</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BAÑOS -->
+  <section id="banos" style="padding: clamp(56px, 8vw, 88px) 0; background: #17382E; color: #F5F4EF">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{accent}}">Estética canina</p>
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.03em">Baño y estética para tu perro</h2>
+        <p style="margin: 0; max-width: 460px; font-size: 17px; color: #C5D3CB">Precio según el tamaño de tu perro. Agenda por WhatsApp y te confirmamos el horario.</p>
+        <ul style="margin-top: 8px">
+          <li style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(245, 244, 239, 0.22)">
+            <span style="font-size: 18px; font-weight: 500">Perro chico</span>
+            <span style="font-size: 18px; font-weight: 600">$[precio]</span>
+          </li>
+          <li style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(245, 244, 239, 0.22)">
+            <span style="font-size: 18px; font-weight: 500">Perro mediano</span>
+            <span style="font-size: 18px; font-weight: 600">$[precio]</span>
+          </li>
+          <li style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(245, 244, 239, 0.22)">
+            <span style="font-size: 18px; font-weight: 500">Perro grande</span>
+            <span style="font-size: 18px; font-weight: 600">$[precio]</span>
+          </li>
+          <li style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(245, 244, 239, 0.22); border-bottom: 1px solid rgba(245, 244, 239, 0.22)">
+            <span style="font-size: 18px; font-weight: 500">Perro gigante</span>
+            <span style="font-size: 18px; font-weight: 600">$[precio]</span>
+          </li>
+        </ul>
+        <div>
+          <a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: {{accent}}; color: #15231E; font-size: 16px; font-weight: 600">Agendar por WhatsApp</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="aspect-ratio: 3 / 4; position: relative; border-radius: 24px; background: #2C5444">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <ellipse cx="150" cy="360" rx="108" ry="80" fill="#6B4E34"></ellipse>
+            <ellipse cx="74" cy="222" rx="28" ry="56" transform="rotate(10 74 222)" fill="#5A402B"></ellipse>
+            <ellipse cx="226" cy="222" rx="28" ry="56" transform="rotate(-10 226 222)" fill="#5A402B"></ellipse>
+            <ellipse cx="150" cy="200" rx="88" ry="82" fill="#8B6A4A"></ellipse>
+            <circle cx="80" cy="156" r="18" fill="#8B6A4A"></circle>
+            <circle cx="106" cy="124" r="18" fill="#8B6A4A"></circle>
+            <circle cx="150" cy="114" r="18" fill="#8B6A4A"></circle>
+            <circle cx="194" cy="124" r="18" fill="#8B6A4A"></circle>
+            <circle cx="220" cy="156" r="18" fill="#8B6A4A"></circle>
+            <circle cx="118" cy="152" r="14" fill="#4E3A28" opacity="0.8"></circle>
+            <circle cx="192" cy="170" r="10" fill="#4E3A28" opacity="0.8"></circle>
+            <circle cx="140" cy="262" r="12" fill="#4E3A28" opacity="0.8"></circle>
+            <circle cx="206" cy="236" r="9" fill="#4E3A28" opacity="0.8"></circle>
+            <ellipse cx="150" cy="238" rx="40" ry="30" fill="#A58564"></ellipse>
+            <ellipse cx="150" cy="224" rx="15" ry="10" fill="#15231E"></ellipse>
+            <circle cx="120" cy="192" r="8" fill="#15231E"></circle>
+            <circle cx="180" cy="192" r="8" fill="#15231E"></circle>
+            <path d="M104 180 L132 170 M196 180 L168 170" fill="none" stroke="#4E3A28" stroke-width="5" stroke-linecap="round"></path>
+            <path d="M134 262 Q150 250 166 262" fill="none" stroke="#15231E" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          <span style="position: absolute; bottom: 16px; left: 16px; display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #F5F4EF; color: #15231E; font-size: 13px; font-weight: 600">Antes</span>
+        </div>
+        <div style="aspect-ratio: 3 / 4; margin-top: clamp(16px, 4vw, 32px); position: relative; border-radius: 24px; background: #3E6E5B">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <ellipse cx="150" cy="360" rx="108" ry="80" fill="#F3E9D8"></ellipse>
+            <ellipse cx="74" cy="222" rx="28" ry="56" transform="rotate(10 74 222)" fill="#E6D3B3"></ellipse>
+            <ellipse cx="226" cy="222" rx="28" ry="56" transform="rotate(-10 226 222)" fill="#E6D3B3"></ellipse>
+            <ellipse cx="150" cy="200" rx="88" ry="82" fill="#FBF4E6"></ellipse>
+            <circle cx="80" cy="156" r="18" fill="#FBF4E6"></circle>
+            <circle cx="106" cy="124" r="18" fill="#FBF4E6"></circle>
+            <circle cx="194" cy="124" r="18" fill="#FBF4E6"></circle>
+            <circle cx="220" cy="156" r="18" fill="#FBF4E6"></circle>
+            <ellipse cx="150" cy="238" rx="40" ry="30" fill="#FFFBF2"></ellipse>
+            <ellipse cx="150" cy="224" rx="15" ry="10" fill="#15231E"></ellipse>
+            <circle cx="120" cy="192" r="8" fill="#15231E"></circle>
+            <circle cx="180" cy="192" r="8" fill="#15231E"></circle>
+            <circle cx="123" cy="189" r="2.5" fill="#F5F4EF"></circle>
+            <circle cx="183" cy="189" r="2.5" fill="#F5F4EF"></circle>
+            <circle cx="98" cy="226" r="10" fill="#F2B8A8" opacity="0.6"></circle>
+            <circle cx="202" cy="226" r="10" fill="#F2B8A8" opacity="0.6"></circle>
+            <path d="M146 254 Q150 274 158 254Z" fill="#E88A8A"></path>
+            <path d="M132 250 Q150 268 168 250" fill="none" stroke="#15231E" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M150 118 L116 100 L116 136Z" fill="{{accent}}"></path>
+            <path d="M150 118 L184 100 L184 136Z" fill="{{accent}}"></path>
+            <circle cx="150" cy="118" r="9" fill="#17382E"></circle>
+            <path d="M250 80 L255 95 L270 100 L255 105 L250 120 L245 105 L230 100 L245 95Z" fill="#F5F4EF"></path>
+            <path d="M48 110 L51 121 L62 124 L51 127 L48 138 L45 127 L34 124 L45 121Z" fill="#F5F4EF"></path>
+          </svg>
+          <span style="position: absolute; bottom: 16px; left: 16px; display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #F5F4EF; color: #15231E; font-size: 13px; font-weight: 600">Después</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADOS -->
+  <section style="padding: clamp(56px, 8vw, 96px) 0">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.025em">Lo más pedido</h2>
+        <p style="margin: 0; max-width: 340px; font-size: 16px; color: #55625C">¿Buscas otra marca o presentación? Pregúntanos, probablemente la tenemos.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 24px 16px">
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #D5E0CF; position: relative">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+              <ellipse cx="100" cy="168" rx="58" ry="7" fill="rgba(21,35,30,0.12)"></ellipse>
+              <rect x="62" y="40" width="76" height="124" rx="12" fill="#17382E"></rect>
+              <rect x="62" y="40" width="76" height="16" rx="6" fill="#0F2A22"></rect>
+              <rect x="72" y="76" width="56" height="52" rx="8" fill="#F5F4EF"></rect>
+              <ellipse cx="100" cy="113" rx="11" ry="9" fill="#17382E"></ellipse>
+              <circle cx="86" cy="99" r="4.5" fill="#17382E"></circle>
+              <circle cx="95" cy="92" r="4.5" fill="#17382E"></circle>
+              <circle cx="105" cy="92" r="4.5" fill="#17382E"></circle>
+              <circle cx="114" cy="99" r="4.5" fill="#17382E"></circle>
+              <circle cx="52" cy="170" r="5" fill="#B9895B"></circle>
+              <circle cx="64" cy="176" r="4" fill="#B9895B"></circle>
+              <circle cx="148" cy="174" r="5" fill="#B9895B"></circle>
+              <circle cx="158" cy="168" r="4" fill="#B9895B"></circle>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 600">Croquetas para perro adulto</h3>
+            <p style="margin: 0; font-size: 15px; color: #55625C">$[precio]</p>
+          </div>
+          <a href="#contacto" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid #15231E; align-self: flex-start">Preguntar por WhatsApp</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #D6E3EA; position: relative">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+              <ellipse cx="100" cy="166" rx="44" ry="6" fill="rgba(21,35,30,0.12)"></ellipse>
+              <circle cx="100" cy="104" r="52" fill="#E8744F"></circle>
+              <path d="M52 92 C80 118 120 118 148 92" fill="none" stroke="#F5F4EF" stroke-width="5" stroke-linecap="round"></path>
+              <path d="M54 122 C82 98 118 98 146 122" fill="none" stroke="#F5F4EF" stroke-width="5" stroke-linecap="round"></path>
+              <ellipse cx="80" cy="82" rx="12" ry="7" transform="rotate(-30 80 82)" fill="#FFFFFF" opacity="0.35"></ellipse>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 600">Pelota de hule resistente</h3>
+            <p style="margin: 0; font-size: 15px; color: #55625C">$[precio]</p>
+          </div>
+          <a href="#contacto" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid #15231E; align-self: flex-start">Preguntar por WhatsApp</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #EEE8C8; position: relative">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+              <ellipse cx="100" cy="168" rx="72" ry="6" fill="rgba(21,35,30,0.12)"></ellipse>
+              <rect x="28" y="104" width="144" height="62" rx="31" fill="#8F6F52"></rect>
+              <rect x="42" y="114" width="116" height="36" rx="18" fill="#E5D3B8"></rect>
+              <path d="M138 126 Q152 120 150 134" fill="none" stroke="#B9895B" stroke-width="8" stroke-linecap="round"></path>
+              <ellipse cx="104" cy="130" rx="36" ry="15" fill="#B9895B"></ellipse>
+              <circle cx="70" cy="127" r="13" fill="#B9895B"></circle>
+              <ellipse cx="62" cy="134" rx="5" ry="9" fill="#8F6F52"></ellipse>
+              <path d="M64 124 Q67 127 70 124" fill="none" stroke="#15231E" stroke-width="1.8" stroke-linecap="round"></path>
+              <ellipse cx="59" cy="130" rx="4" ry="3" fill="#15231E"></ellipse>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 600">Cama antiderrapante</h3>
+            <p style="margin: 0; font-size: 15px; color: #55625C">$[precio]</p>
+          </div>
+          <a href="#contacto" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid #15231E; align-self: flex-start">Preguntar por WhatsApp</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="aspect-ratio: 1 / 1; border-radius: 24px; background: #E3DDD3; position: relative">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+              <ellipse cx="100" cy="168" rx="38" ry="6" fill="rgba(21,35,30,0.12)"></ellipse>
+              <rect x="100" y="32" width="24" height="9" rx="4.5" fill="#17382E"></rect>
+              <rect x="88" y="42" width="24" height="22" rx="6" fill="#17382E"></rect>
+              <rect x="76" y="62" width="48" height="102" rx="14" fill="#6FB7A3"></rect>
+              <rect x="84" y="96" width="32" height="40" rx="6" fill="#F5F4EF"></rect>
+              <path d="M100 104 Q109 115 100 126 Q91 115 100 104Z" fill="#6FB7A3"></path>
+              <circle cx="50" cy="84" r="8" fill="none" stroke="#17382E" stroke-width="2" opacity="0.35"></circle>
+              <circle cx="152" cy="104" r="12" fill="none" stroke="#17382E" stroke-width="2" opacity="0.35"></circle>
+              <circle cx="146" cy="60" r="6" fill="none" stroke="#17382E" stroke-width="2" opacity="0.35"></circle>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 600">Shampoo hipoalergénico</h3>
+            <p style="margin: 0; font-size: 15px; color: #55625C">$[precio]</p>
+          </div>
+          <a href="#contacto" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid #15231E; align-self: flex-start">Preguntar por WhatsApp</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section id="contacto" style="padding: 0 0 clamp(56px, 8vw, 96px)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.025em">Visítanos</h2>
+        <dl style="margin: 0; display: flex; flex-direction: column">
+          <div style="padding: 18px 0; border-top: 1px solid rgba(21, 35, 30, 0.2)">
+            <dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #55625C">Dirección</dt>
+            <dd style="margin: 6px 0 0; font-size: 18px">[Calle y número, colonia, ciudad]</dd>
+          </div>
+          <div style="padding: 18px 0; border-top: 1px solid rgba(21, 35, 30, 0.2)">
+            <dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #55625C">Horario</dt>
+            <dd style="margin: 6px 0 0; font-size: 18px">[Lunes a sábado, 00:00 a 00:00]</dd>
+          </div>
+          <div style="padding: 18px 0; border-top: 1px solid rgba(21, 35, 30, 0.2); border-bottom: 1px solid rgba(21, 35, 30, 0.2)">
+            <dt style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #55625C">WhatsApp</dt>
+            <dd style="margin: 6px 0 0; font-size: 18px">[00 0000 0000]</dd>
+          </div>
+        </dl>
+        <div>
+          <a href="#contacto" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15231E; color: #F5F4EF; font-size: 16px; font-weight: 600">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 0; min-height: 360px; position: relative; border-radius: 32px; background: #ECE9DF; overflow: hidden">
+        <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <rect width="600" height="500" fill="#ECE9DF"></rect>
+          <rect x="164" y="14" width="122" height="222" rx="6" fill="#E2DED2"></rect>
+          <rect x="314" y="14" width="122" height="222" rx="6" fill="#E2DED2"></rect>
+          <rect x="464" y="14" width="122" height="222" rx="6" fill="#E2DED2"></rect>
+          <rect x="14" y="264" width="122" height="122" rx="14" fill="#CBE0C0"></rect>
+          <circle cx="44" cy="296" r="16" fill="#AFCFA2"></circle>
+          <circle cx="92" cy="320" r="20" fill="#AFCFA2"></circle>
+          <circle cx="56" cy="352" r="14" fill="#AFCFA2"></circle>
+          <rect x="164" y="264" width="122" height="122" rx="6" fill="#E2DED2"></rect>
+          <rect x="314" y="264" width="122" height="122" rx="6" fill="#E2DED2"></rect>
+          <rect x="464" y="264" width="122" height="122" rx="6" fill="#E2DED2"></rect>
+          <rect x="14" y="414" width="122" height="72" rx="6" fill="#E2DED2"></rect>
+          <rect x="164" y="414" width="122" height="72" rx="6" fill="#E2DED2"></rect>
+          <rect x="314" y="414" width="122" height="72" rx="6" fill="#E2DED2"></rect>
+          <rect x="464" y="414" width="122" height="72" rx="6" fill="#E2DED2"></rect>
+          <path d="M0 110 C110 70 210 160 330 120 S520 70 600 100" fill="none" stroke="#BCD8E6" stroke-width="46"></path>
+          <path d="M150 0V500M300 0V500M450 0V500M0 250H600M0 400H600" fill="none" stroke="#FFFFFF" stroke-width="16"></path>
+          <path d="M0 470 L600 190" fill="none" stroke="#E3CF86" stroke-width="24"></path>
+          <path d="M0 470 L600 190" fill="none" stroke="#F7E8B0" stroke-width="18"></path>
+          <ellipse cx="300" cy="252" rx="14" ry="5" fill="rgba(21,35,30,0.25)"></ellipse>
+          <path d="M300 250 C270 215 266 195 266 184 A34 34 0 1 1 334 184 C334 195 330 215 300 250Z" fill="#15231E"></path>
+          <circle cx="300" cy="184" r="13" fill="{{accent}}"></circle>
+        </svg>
+        <a href="#contacto" style="position: absolute; bottom: 20px; left: 20px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #15231E; color: #F5F4EF; font-size: 14px; font-weight: 600">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer style="padding: 28px 0 40px; border-top: 1px solid rgba(21, 35, 30, 0.2)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; font-size: 14px; color: #55625C">
+      <p style="margin: 0">© 2026 Animals San Vicente. Todos los derechos reservados.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0 24px">
+        <a href="#contacto" style="display: inline-flex; align-items: center; min-height: 44px">Instagram</a>
+        <a href="#contacto" style="display: inline-flex; align-items: center; min-height: 44px">Facebook</a>
+        <a href="#contacto" style="display: inline-flex; align-items: center; min-height: 44px">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D4F05A","options":["#D4F05A","#FFC94D","#8FD3C0","#FF9F7A"]},"$preview":{"width":1360,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const sub = s.sub || '';
+    const menuOpen = !!s.menuOpen;
+    const toggleSub = (name) => () => {
+      const cur = (this.state && this.state.sub) || '';
+      this.setState({ sub: cur === name ? '' : name });
+    };
+    return {
+      accent: this.props.accent ?? '#D4F05A',
+      navCls: menuOpen ? 'open' : '',
+      perrosCls: sub === 'perros' ? 'open' : '',
+      gatosCls: sub === 'gatos' ? 'open' : '',
+      otrosCls: sub === 'otros' ? 'open' : '',
+      perrosExp: sub === 'perros' ? 'true' : 'false',
+      gatosExp: sub === 'gatos' ? 'true' : 'false',
+      otrosExp: sub === 'otros' ? 'true' : 'false',
+      menuExp: menuOpen ? 'true' : 'false',
+      menuLabel: menuOpen ? 'Cerrar' : 'Menú',
+      anyOpen: menuOpen || sub !== '',
+      togglePerros: toggleSub('perros'),
+      toggleGatos: toggleSub('gatos'),
+      toggleOtros: toggleSub('otros'),
+      toggleMenu: () => this.setState({ menuOpen: !(this.state && this.state.menuOpen), sub: '' }),
+      closeAll: () => this.setState({ menuOpen: false, sub: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>
